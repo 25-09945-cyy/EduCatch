@@ -7,8 +7,6 @@ document.getElementById("recordsContainer");
 const emptyState =
 document.getElementById("emptyState");
 
-//SCROLL
-
 document
 .getElementById("focusFormBtn")
 .addEventListener(
@@ -20,128 +18,6 @@ document
         .scrollIntoView({
             behavior: "smooth"
         });
-
-    }
-);
-//SAVE
-
-document
-.getElementById("recordForm")
-.addEventListener(
-    "submit",
-    function (event) {
-
-        event.preventDefault();
-
-        // get values
-        const subject =
-        document.getElementById("subject").value;
-
-        const topic =
-        document.getElementById("topic").value;
-
-        const assignment =
-        document.getElementById("assignment").value;
-
-        const classDate =
-        document.getElementById("classDate").value;
-
-        const deadline =
-        document.getElementById("deadline").value;
-
-        const notes =
-        document.getElementById("notes").value;
-
-        // hide empty state
-        emptyState.style.display = "none";
-
-        // create card
-        const card =
-        document.createElement("div");
-
-        card.className = "record-card";
-
-        // store edit and search values
-        card.dataset.subject =
-        subject.toLowerCase();
-
-        card.dataset.topic =
-        topic;
-
-        card.dataset.assignment =
-        assignment;
-
-        card.dataset.classdate =
-        classDate;
-
-        card.dataset.deadline =
-        deadline;
-
-        card.dataset.notes =
-        notes;
-
-        // layout ng cards
-        card.innerHTML = `
-        <div class="card-actions">
-
-            <button class="edit-btn">
-                Edit
-            </button>
-
-            <button class="delete-btn">
-                Delete
-            </button>
-
-        </div>
-
-        <div class="card-header">
-
-            <span class="badge">
-                ${subject}
-            </span>
-
-            <span>
-                ${classDate}
-            </span>
-
-        </div>
-
-        <h2>
-            ${topic}
-        </h2>
-
-        <p>
-            <strong>Assignment:</strong>
-            ${assignment || "None"}
-        </p>
-
-        <p>
-            <strong>Deadline:</strong>
-            ${deadline || "None"}
-        </p>
-
-        <p>
-            <strong>Notes:</strong>
-            ${notes || "None"}
-        </p>
-        `;
-
-        // upd cards
-        if (editingCard !== null) {
-
-            editingCard.remove();
-
-            editingCard = null;
-        }
-
-        // add card
-        recordsContainer.appendChild(card);
-
-        // enable btn
-        attachDelete(card);
-        attachEdit(card);
-
-        this.reset();
 
     }
 );
@@ -172,12 +48,6 @@ function attachDelete(card) {
             document.querySelectorAll(
                 ".record-card"
             );
-
-            if (cards.length === 0) {
-
-                emptyState.style.display =
-                "block";
-            }
 
         }
     );
@@ -238,59 +108,48 @@ function attachEdit(card) {
 
 }
 
-// SEARCH
-document
-.getElementById("searchBtn")
-.addEventListener(
-    "click",
-    function () {
+// SEARCH ALL ASSIGNMENT CARDS
 
-        const searchText =
-        document
-        .getElementById("searchInput")
-        .value
-        .toLowerCase();
+const searchBtn =
+    document.getElementById("searchBtn");
 
-        const selectedDate =
-        document
-        .getElementById("dateFilter")
-        .value;
+if (searchBtn) {
 
-        const cards =
-        document.querySelectorAll(
-            ".record-card"
-        );
+    searchBtn.addEventListener(
+        "click",
+        function () {
 
-        cards.forEach(card => {
+            alert("Searching...");
 
-            const subjectMatch =
-            card.dataset.subject
-            .includes(searchText);
+            const searchText =
+                document.getElementById("searchInput")
+                    .value
+                    .toLowerCase();
 
-            const dateMatch =
+            const latestAssignment =
+                document.getElementById(
+                    "latestAssignmentContent"
+                );
 
-            selectedDate === ""
+            const content =
+                latestAssignment.textContent
+                    .toLowerCase();
 
-            ||
+            alert(content);
 
-            card.dataset.classdate
-            === selectedDate;
+            if (!content.includes(searchText)) {
 
-            if (
-                subjectMatch &&
-                dateMatch
-            ) {
-
-                card.style.display =
-                "block";
+                latestAssignment.style.display =
+                    "none";
 
             } else {
 
-                card.style.display =
-                "none";
+                latestAssignment.style.display =
+                    "block";
+
             }
 
-        });
+        }
+    );
 
-    }
-);
+}
