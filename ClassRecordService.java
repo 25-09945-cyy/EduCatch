@@ -119,6 +119,23 @@ public class ClassRecordService {
             }
         }
 
-        return matches;
+                return matches;
     }
+
+    // get latest ass
+    public ClassRecord
+    getLatestAssignment() {
+
+        if (records.isEmpty()) {
+
+            return null;
+        }
+
+        return records.get(
+                records.size() - 1
+        );
+    }
+    
+
 }
+    
