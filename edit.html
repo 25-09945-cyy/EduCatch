@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Assignment</title>
+
+    <link rel="stylesheet"
+          href="/css/style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a href="/">
+        Home
+    </a>
+
+    <a href="/records">
+        Class Records
+    </a>
+
+    <a href="/assignments">
+        Assignments
+    </a>
+
+</nav>
+
+<section class="form-section">
+
+    <h2>Edit Assignment</h2>
+
+    <form
+        th:action="@{/update}"
+        th:object="${record}"
+        method="post">
+
+        <input
+            type="hidden"
+            th:field="*{id}">
+
+        <div class="form-grid">
+
+            <div>
+                <label>Subject *</label>
+                <input
+                    type="text"
+                    th:field="*{subject}"
+                    required>
+            </div>
+
+            <div>
+                <label>Assignment</label>
+                <input
+                    type="text"
+                    th:field="*{assignment}">
+            </div>
+
+            <div>
+                <label>Class Date *</label>
+                <input
+                    type="date"
+                    th:field="*{classDate}"
+                    required>
+            </div>
+
+            <div>
+                <label>Deadline</label>
+                <input
+                    type="date"
+                    th:field="*{deadline}">
+            </div>
+
+            <div>
+                <label>Topic *</label>
+                <input
+                    type="text"
+                    th:field="*{topic}"
+                    required>
+            </div>
+
+            <div>
+                <label>Notes</label>
+                <textarea
+                    th:field="*{notes}">
+                </textarea>
+            </div>
+
+        </div>
+
+        <div class="form-buttons">
+
+            <button
+                type="submit"
+                class="save-btn">
+
+                Update Record
+
+            </button>
+
+            <a
+                href="/assignments"
+                class="cancel-btn">
+
+                Cancel
+
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+
+</body>
+</html>
