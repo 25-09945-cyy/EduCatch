@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html
+    lang="en"
+    xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Assignments
+    </title>
+
+    <link rel="stylesheet"
+          href="/css/style.css">
+
+</head>
+
+<body>
+
+    <!-- nav bar -->
+
+    <nav class="navbar">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/records">
+            Class Records
+        </a>
+
+        <a href="/assignments">
+            Assignments
+        </a>
+
+    </nav>
+
+    <div class="page-header">
+
+        <h1>
+
+            Assignments &amp; Deadlines
+
+        </h1>
+
+        <p>
+
+            View all activities,
+            assignments,
+            and due dates in one place.
+
+        </p>
+
+    </div>
+<section class="toolbar">
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search assignments...">
+
+    <button
+        id="searchBtn">
+        Search
+    </button>
+
+</section>
+    <!-- ass containers -->
+
+    <section
+        class="records-container">
+
+        <!-- ass cards -->
+<div
+    th:each="record : ${records}"
+    class="record-card"
+    th:data-subject="${record.subject}"
+    th:data-topic="${record.topic}"
+    th:data-assignment="${record.assignment}"
+    th:data-notes="${record.notes}">
+
+    <div class="card-actions">
+
+        <a th:href="@{/edit/{id}(id=${record.id})}"
+           class="edit-btn">
+            Edit
+        </a>
+
+        <a th:href="@{/delete/{id}(id=${record.id})}"
+           class="delete-btn">
+            Delete
+        </a>
+
+    </div>
+
+    <h2
+        th:text="${record.subject}">
+        Subject
+    </h2>
+
+    <p>
+        <strong>Topic:</strong>
+        <span th:text="${record.topic}">
+            Topic
+        </span>
+    </p>
+
+    <p>
+        <strong>Assignment:</strong>
+        <span th:text="${record.assignment}">
+            Assignment
+        </span>
+    </p>
+
+    <p>
+        <strong>Class Date:</strong>
+        <span th:text="${record.classDate}">
+            Class Date
+        </span>
+    </p>
+
+    <p>
+        <strong>Deadline:</strong>
+        <span th:text="${record.deadline}">
+            Deadline
+        </span>
+    </p>
+
+    <p>
+        <strong>Note:</strong>
+        <span th:text="${record.notes}">
+            Notes
+        </span>
+    </p>
+
+</div>
+
+        <div
+    th:each="record : ${records}"
+    class="record-card">
+
+
+        <!-- no assignment -->
+
+        <div
+            th:if="${#lists.isEmpty(records)}"
+            id="emptyState">
+
+            <div class="empty-icon">
+
+                📝
+
+            </div>
+
+            <h2>
+
+                No Assignments Yet
+
+            </h2>
+
+            <p>
+
+                Assignments will appear here
+                once a class record with an
+                assignment is added.
+
+            </p>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>
