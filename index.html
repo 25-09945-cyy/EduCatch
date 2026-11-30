@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html
+    lang="en"
+    xmlns:th="http://www.thymeleaf.org">
 <head>
 
     <meta charset="UTF-8">
@@ -14,82 +15,127 @@
 
     <link
         rel="stylesheet"
-        href="style.css">
+        href="/css/style.css">
 
 </head>
 
 <body>
 
+    <nav class="navbar">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/records">
+            Class Records
+        </a>
+
+        <a href="/assignments">
+            Assignments
+        </a>
+
+    </nav>
+
     <div class="prototype-tag">
-        Local Prototype • No Login
+        Start Recording Now
     </div>
 
-    <!-- tb -->
-
-    <section class="toolbar">
-
-        <!-- search sub -->
-
-        <input
-            type="text"
-            id="searchInput"
-            placeholder="Search by subject..."
-        >
-
-        <input
-            type="date"
-            id="dateFilter"
-        >
-
-        <!-- sirts -->
-
-        <button id="searchBtn">
-            Search
-        </button>
-
-        <!-- scroll form -->
-
-        <button id="focusFormBtn">
-            + Add Record
-        </button>
-
-    </section>
-
-    <!-- records area -->
+    <!-- LATEST ASSIGNMENT -->
 
     <section
         id="recordsContainer"
-        class="records-container"
-    >
-
-        <!-- empty -->
+        class="records-container">
 
         <div id="emptyState">
 
             <div class="empty-icon">
-                📚
+                📌
             </div>
 
             <h2>
-                No Class Records Yet
+                Latest Assignment
             </h2>
 
-            <p>
-                Add your first class record below
-                to share lessons, activities,
-                assignments and announcements.
-            </p>
+            <div id="latestAssignmentContent">
+
+                <div th:if="${latestAssignment != null}">
+
+                    <h3
+                        th:text="${latestAssignment.subject}">
+                        Subject
+                    </h3>
+
+                    <p>
+
+                        <strong>
+                            Topic:
+                        </strong>
+
+                        <span
+                            th:text="${latestAssignment.topic}">
+                            Topic
+                        </span>
+
+                    </p>
+
+                    <p>
+
+                        <strong>
+                            Assignment:
+                        </strong>
+
+                        <span
+                            th:text="${latestAssignment.assignment}">
+                            Assignment
+                        </span>
+
+                    </p>
+
+                    <p>
+
+                        <strong>
+                            Deadline:
+                        </strong>
+
+                        <span
+                            th:text="${latestAssignment.deadline}">
+                            Deadline
+                        </span>
+
+                    </p>
+
+                </div>
+
+                <div th:if="${latestAssignment == null}">
+
+                    <p>
+                        No assignments yet.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <br>
+
+            <a
+                href="/assignments"
+                class="primary-btn">
+
+                View All Assignments
+
+            </a>
 
         </div>
 
     </section>
 
-    <!-- rec form -->
+    <!-- FORM -->
 
     <section
         id="recordFormArea"
-        class="form-section"
-    >
+        class="form-section">
 
         <h2>
             Add Class Record
@@ -99,7 +145,9 @@
             Fields marked * are required.
         </p>
 
-        <form id="recordForm">
+        <form
+            action="/save"
+            method="post">
 
             <div class="form-grid">
 
@@ -112,9 +160,9 @@
                     <input
                         type="text"
                         id="subject"
-                        placeholder="e.g. OOP 101"
-                        required
-                    >
+                        name="subject"
+                        placeholder="e.g. Object Oriented Programming / OOP"
+                        required>
 
                 </div>
 
@@ -127,8 +175,8 @@
                     <input
                         type="text"
                         id="assignment"
-                        placeholder="Enter assigned task"
-                    >
+                        name="assignment"
+                        placeholder="Enter assigned task">
 
                 </div>
 
@@ -141,8 +189,8 @@
                     <input
                         type="date"
                         id="classDate"
-                        required
-                    >
+                        name="classDate"
+                        required>
 
                 </div>
 
@@ -155,7 +203,7 @@
                     <input
                         type="date"
                         id="deadline"
-                    >
+                        name="deadline">
 
                 </div>
 
@@ -168,9 +216,9 @@
                     <input
                         type="text"
                         id="topic"
+                        name="topic"
                         placeholder="e.g. Inheritance in Java"
-                        required
-                    >
+                        required>
 
                 </div>
 
@@ -182,8 +230,9 @@
 
                     <textarea
                         id="notes"
-                        placeholder="Enter important notes"
-                    ></textarea>
+                        name="notes"
+                        placeholder="Enter important notes">
+                    </textarea>
 
                 </div>
 
@@ -193,16 +242,18 @@
 
                 <button
                     type="submit"
-                    class="save-btn"
-                >
+                    class="save-btn">
+
                     Save Record
+
                 </button>
 
                 <button
                     type="reset"
-                    class="cancel-btn"
-                >
+                    class="cancel-btn">
+
                     Cancel
+
                 </button>
 
             </div>
@@ -213,13 +264,12 @@
 
     <footer>
 
-        Prototype:
-        Records are stored temporarily and
-        reset when the page reloads.
+        Learn. Catch Up. Stay Connected.
+        
 
     </footer>
 
-    <script src="script.js"></script>
+    <script src="/js/script.js"></script>
 
 </body>
 
