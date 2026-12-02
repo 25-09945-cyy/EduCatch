@@ -55,10 +55,14 @@ Main Features
 6. **File I/O** - Used Java file handling to save and load records between program sessions
 
 **Instructions for Running the Program**
-(WALA PA PO HEHE)
-
-**Sample Screenshots**
-(WALA PA PO HEHE)
+Launch EduCatch
+Open Class Records
+Add a Class Record
+Save Record
+Latest Assignment is updated
+Assignment is added to the Assignments page
+View, manage, or delete assignments
+System automatically updates the latest assignment display based on the most recent record available.
 
 **Known Limitations**
 1. Data Stored in local files not a cloud database.
@@ -74,4 +78,45 @@ Main Features
 3. Ryne Gabriel M. Angeles
 
 **Projet File Structure**
-(WALA PA PO HEHE)
+missed-class-system
+│
+├── src
+│   └── main
+│       │
+│       ├── java (backend)
+│       │   └── com.missedclass.system
+│       │       │
+│       │       ├── controller
+│       │       │   └── ClassRecordController.java
+│       │       │
+│       │       ├── model
+│       │       │   └── ClassRecord.java
+│       │       │
+│       │       ├── service
+│       │       │   └── ClassRecordService.java
+│       │       │
+│       │       └── MissedClassSystemApplication.java
+│       │
+│       └── resources (frontend)
+│           │
+│           ├── static
+│           │   │
+│           │   ├── css
+│           │   │   └── style.css
+│           │   │
+│           │   ├── js
+│           │   │   └── script.js
+│           │   │
+│           │   └── images
+│           │       └── logo.png
+│           │
+│           └── templates
+│               │
+│               ├── welcome.html
+│               ├── index.html
+│               ├── assignments.html
+│               └── edit.html
+│
+├── pom.xml 
+│
+└── mvnw.cmd
